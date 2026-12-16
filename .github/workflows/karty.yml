@@ -1,0 +1,32 @@
+name: Odśwież karty
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  karty:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # RHYTM_TOKEN jest potrzebny dopiero, gdy rhytm_v2 będzie prywatne
+      - uses: actions/checkout@v7
+        with:
+          repository: Mejsooon/rhytm_v2
+          token: ${{ secrets.RHYTM_TOKEN || github.token }}
+          path: rhytm
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: src/app
+          persist-credentials: false
+      - run: node karty.cjs rhytm
+      - name: Zapisz, jeśli coś się zmieniło
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cards
+          git diff --cached --quiet || (git commit -m "Odśwież karty" && git push)
