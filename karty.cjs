@@ -23,16 +23,25 @@ const glowa = (id) => `<clipPath id="${id}"><path d="${KAF}"/></clipPath><path d
 <path d="M4.8 5.8L6 5.8L5.2 7.2Z M9.8 5.8L11 5.8L10.2 7.2Z" fill="#fff" opacity=".28"/>
 <path d="M7.9 10.5Q9.3 11.1 10.5 10.3" fill="none" stroke="#18181B" stroke-width=".42" stroke-linecap="round"/>`;
 
-const hero = svg(880, 354, "Mikołaj Frąk. I build apps that show you how you actually work.", `
-.r{transform-origin:742px 262px;animation:r 5s ease-in-out infinite}@keyframes r{0%,56%,100%{transform:rotate(0)}64%,80%{transform:rotate(13deg)}72%,88%{transform:rotate(-7deg)}}
-.g{transform-origin:650px 250px;animation:g 5s ease-in-out infinite}@keyframes g{0%,52%,100%{transform:rotate(0)}66%,86%{transform:rotate(3.5deg)}}`, `
+// Ludzik pracuje na słupku dnia z największą liczbą commitów; słupki to prawdziwe sumy od poniedziałku do niedzieli
+const dzienne = rytm.map((r) => r.reduce((a, b) => a + b, 0)), top = dzienne.indexOf(Math.max(...dzienne));
+const sx = (d) => 440 + d * 53, sy = (d) => 340 - (dzienne[d] / dzienne[top]) * 142;
+const hero = svg(880, 354, "Mikołaj Frąk. I build apps that improve you, not just your work.", `
+.r{animation:r .5s ease-in-out infinite alternate}@keyframes r{to{transform:translateY(-3px)}}
+.n{transform-origin:24px 200px;animation:n 2.6s ease-in-out infinite alternate}@keyframes n{from{transform:rotate(-4deg)}to{transform:rotate(9deg)}}
+.g{transform-origin:16px 120px;animation:g 5s ease-in-out infinite}@keyframes g{0%,60%,100%{transform:rotate(0)}72%,88%{transform:rotate(-5deg)}}`, `
 <clipPath id="k"><rect width="880" height="340" rx="16"/></clipPath><g clip-path="url(#k)"><rect width="880" height="340" fill="#F3A06F"/>
-<g class="r"><path d="M716 292C790 288 826 236 824 172" fill="none" stroke="#FCFBF8" stroke-width="44" stroke-linecap="round"/><path d="M700 293C764 294 800 268 815 228" fill="none" stroke="#18181B" stroke-width="56" /></g>
-<path d="M528 420C528 316 560 258 640 258C722 258 752 316 756 420Z" fill="#18181B"/>
-<g class="g"><g transform="translate(540 54) rotate(-4 105 105) scale(16.4)">${glowa("h")}</g></g></g>
+${dzienne.map((_, d) => `<rect x="${sx(d)}" y="${sy(d)}" width="47" height="360" rx="10" fill="${d === top ? "#FCFBF8" : "#FBDCC6"}"/><text class="m" x="${sx(d) + 23.5}" y="326" text-anchor="middle" font-size="16" fill="#18181B">${"MTWTFSS"[d]}</text>`).join("")}
+<g transform="translate(${sx(top) + 6} ${sy(top) - 198})">
+<path d="M-6 196C-8 150 -6 116 18 116C44 116 48 146 46 196Z" fill="#18181B"/>
+<g class="n"><path d="M14 187H62Q70 187 70 195V236" fill="none" stroke="#3B4A66" stroke-width="22" stroke-linejoin="round"/><path d="M59 234H84Q92 234 92 246H59Z" fill="#FCFBF8"/></g>
+<path d="M14 187H60" stroke="#3B4A66" stroke-width="22" stroke-linecap="round"/>
+<path d="M40 173H88L104 128" fill="none" stroke="#18181B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 173H88L104 128" fill="none" stroke="#D4D4D8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18 138Q22 164 46 162" fill="none" stroke="#2F2F35" stroke-width="18" stroke-linecap="round"/><circle class="r" cx="58" cy="163" r="8.5" fill="#FCFBF8"/>
+<g class="g"><g transform="translate(-34 14) rotate(5 52 52) scale(8.1)">${glowa("h")}</g></g></g></g>
 <text x="40" y="112" font-size="78" font-weight="600" letter-spacing="-3.4" fill="#18181B">Mikołaj</text>
 <text x="40" y="186" font-size="78" font-weight="600" letter-spacing="-3.4" fill="#18181B">Frąk</text>
-<text font-size="24" font-weight="500" letter-spacing="-.3" fill="#18181B"><tspan x="42" y="254">I build apps that show you</tspan><tspan x="42" dy="31">how you actually work.</tspan></text>`);
+<text font-size="24" font-weight="500" letter-spacing="-.3" fill="#18181B"><tspan x="42" y="254">I build apps that improve you,</tspan><tspan x="42" dy="31">not just your work.</tspan></text>`);
 
 const suma = rytm.flat().reduce((a, b) => a + b, 0);
 let maks = 0, pd = 0, pg = 0;
